@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Локальное хранилище учебных документов">
+  <title>Архив — хранилище документов</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">▤</span><span>Архив<span class="brand-sub">Хранилище документов</span></span></a>
+    <nav aria-label="Разделы">
+      <button class="nav-item" data-view="all" aria-pressed="true"><span aria-hidden="true">▤</span> Все файлы</button>
+      <button class="nav-item" data-view="favorite" aria-pressed="false"><span aria-hidden="true">★</span> Избранное</button>
+    </nav>
+    <div class="local"><span class="dot"></span> Локальное хранилище
+      <small>Ваши файлы сохраняются в этом браузере.</small>
+    </div>
+  </aside>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Мои документы</h1>
+        <p>Добавляйте, находите и скачивайте учебные материалы.</p>
+        <button type="button" class="primary" id="upload" disabled><span aria-hidden="true">＋</span> Добавить файлы</button>
+        <input id="file-input" type="file" multiple hidden>
+      </div>
+      <img class="hero-art" src="assets/archive.png" alt="" width="620" height="380">
+    </section>
+    <section class="stats" aria-label="Сводка по архиву">
+      <div class="stat"><span class="stat-icon violet" aria-hidden="true">▤</span><div><span>Всего файлов</span><strong id="total">0</strong></div></div>
+      <div class="stat"><span class="stat-icon amber" aria-hidden="true">★</span><div><span>В избранном</span><strong id="favorites">0</strong></div></div>
+      <div class="stat"><span class="stat-icon mint" aria-hidden="true">▥</span><div><span>Размер файлов</span><strong id="size">0 Б</strong></div></div>
+    </section>
+    <section class="panel" aria-labelledby="list-title">
+      <div class="panel-head">
+        <div class="panel-label"><h2 id="list-title">Все файлы</h2><span id="matches" class="matches">0</span></div>
+        <div class="controls">
+          <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Поиск по имени" placeholder="Поиск по имени"></label>
+          <select id="category" aria-label="Категория">
+            <option value="all">Все типы</option><option value="document">Документы</option>
+            <option value="table">Таблицы</option><option value="image">Изображения</option><option value="other">Другие</option>
+          </select>
+          <select id="sort" aria-label="Сортировка"><option value="recent">Сначала новые</option><option value="name">По имени</option><option value="size">По размеру</option></select>
+        </div>
+      </div>
+      <p id="status" role="status" class="status" hidden></p>
+      <div id="table-wrap" class="table-wrap" hidden>
+        <table>
+          <thead><tr><th scope="col">Имя</th><th scope="col">Размер</th><th scope="col">Добавлен</th><th scope="col">Действия</th></tr></thead>
+          <tbody id="files"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty">Открываем хранилище…</div>
+      <div class="panel-footer">До 20 МиБ на файл</div>
+    </section>
+  </main>
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-file">
+    <form method="dialog">
+      <h2 id="confirm-title">Удалить файл?</h2>
+      <p id="confirm-file"></p>
+      <div class="dialog-actions"><button value="cancel" autofocus>Отмена</button><button class="danger" value="delete">Удалить</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
